@@ -72,6 +72,10 @@ const HARD_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzVcOXNOIYtG5FF
     el.setAttribute("aria-hidden", on ? "false" : "true");
   }
 
+  function showSaveConfirmation(){
+    $("saveConfirmation").setAttribute("aria-hidden", "false");
+  }
+
   function fmt1(n){
     if(n === null || n === undefined || n === "") return "";
     const x = Number(n);
@@ -637,6 +641,7 @@ function getPrevAdblue(vehicle){
       saveJSON(STORAGE.history, history);
       toast("Tallennettu Sheetiin ✅");
       renderHistory();
+      showSaveConfirmation();
       await refreshFromSheets();
     }catch(err2){
       entry.sent = false;
@@ -669,6 +674,9 @@ function getPrevAdblue(vehicle){
   // ------------------ INIT ------------------
   function bind(){
     $("btnSettings").addEventListener("click", openSettings);
+    $("btnCloseSaveConfirmation").addEventListener("click", () => {
+      $("saveConfirmation").setAttribute("aria-hidden", "true");
+    });
     $("btnCloseSettings").addEventListener("click", closeSettings);
     $("btnSaveSettings").addEventListener("click", () => { saveSettings(); closeSettings(); });
 
