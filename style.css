@@ -178,3 +178,37 @@ select{ appearance: none; }
   color:#ff9a9a;
   overflow-wrap:anywhere;
 }
+
+.save-confirmation{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(22,7,11,.96);
+  z-index:100;
+}
+.save-confirmation[aria-hidden="false"]{ display:flex; }
+.save-confirmation-message{
+  color:var(--yellow);
+  font-size:clamp(2.5rem, 11vw, 5.5rem);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:.03em;
+  text-align:center;
+}
+.save-confirmation-close{
+  position:absolute;
+  top:max(16px, env(safe-area-inset-top));
+  right:max(16px, env(safe-area-inset-right));
+  width:52px;
+  height:52px;
+  border:1px solid var(--stroke);
+  border-radius:50%;
+  background:rgba(255,255,255,.10);
+  color:var(--text);
+  font-size:36px;
+  line-height:1;
+  cursor:pointer;
+}
